@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Padennis match card</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Your match card</h1>
+
+  <section id="card-view" hidden>
+    <div class="card-frame">
+      <canvas id="card" width="1080" height="1920" role="img" aria-label="Match card"></canvas>
+    </div>
+
+    <div class="chips" id="templates" role="radiogroup" aria-label="Template"></div>
+    <div class="styles" id="styles" role="radiogroup" aria-label="Style"></div>
+
+    <div class="actions">
+      <button type="button" id="save" class="primary">Save image</button>
+      <button type="button" id="share" class="secondary" hidden>Share</button>
+    </div>
+    <p class="note" id="status" role="status"></p>
+    <p class="note">This page stores nothing and sends nothing. Your match data stays in the link.</p>
+  </section>
+
+  <section id="error-view" hidden>
+    <p id="error-text" class="error"></p>
+    <p class="note">Open this page from the Padennis notification on your phone. You can also <a href="#demo" id="demo-link">see an example card</a>.</p>
+  </section>
+</main>
+<script src="match.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
