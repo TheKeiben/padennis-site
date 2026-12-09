@@ -1,1 +1,225 @@
-<!doctype html><title>Padennis</title><h1>Padennis</h1><p>Coming soon.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Padennis: a free Garmin watch app that counts tennis and padel points, shows who serves and from which side, records the match and makes a match card to share.">
+<title>Padennis: tennis and padel score for Garmin watches</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="logo.svg" alt="" width="96" height="96">
+  <h1>Padennis</h1>
+  <p class="tagline">Tennis and padel score on your Garmin watch. Press who won the point; the watch does the rest.</p>
+  <p class="pills"><span>Free</span><span>No ads</span><span>No account</span></p>
+</header>
+
+<main>
+  <nav class="toc" aria-label="On this page">
+    <a href="#install">Install</a>
+    <a href="#settings">Settings</a>
+    <a href="#play">Play a match</a>
+    <a href="#controls">Buttons</a>
+    <a href="#screen">Game screen</a>
+    <a href="#rules">Rules</a>
+    <a href="#recording">Recording</a>
+    <a href="#card">Match card</a>
+    <a href="#help">Help</a>
+  </nav>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it does</h2>
+    <ul>
+      <li>Keeps the score for padel and tennis, singles and doubles: points, games, sets and tie-breaks.</li>
+      <li>Shows which team serves and from which side, and when the receivers choose the side (golden point, star point, no-ad).</li>
+      <li>Records the match as a Garmin activity with warm-up, game and rest laps (you can turn this off).</li>
+      <li>Shows a match summary on the watch and keeps the last match.</li>
+      <li>Sends a link to your phone that draws a match card to save or share as a story-sized image.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="install">
+    <h2 id="install">Install</h2>
+    <p class="placeholder">Padennis is not in the Connect IQ Store yet. The store link will be here when it is published.</p>
+    <ol>
+      <li>Find Padennis in the Connect IQ Store (the Connect IQ app on your phone) and install it on your watch.</li>
+      <li>On the watch, open Padennis from your list of apps.</li>
+    </ol>
+    <p class="note">The first release is planned for the Garmin fenix 8 (43 mm, 47 mm and Pro 47 mm). More watches will follow as they pass testing.</p>
+  </section>
+
+  <section aria-labelledby="home">
+    <h2 id="home">The home screen</h2>
+    <p>Padennis opens on a menu that rolls with Up and Down. Start opens the item in the middle.</p>
+    <dl>
+      <dt>Last match</dt><dd>Won, lost or draw, the score, time, heart rate and calories of your last match. Start opens its summary, from where you can export the card again.</dd>
+      <dt>PLAY</dt><dd>Picked when the app opens. Shows the match setup you used last time; Start begins a match with it.</dd>
+      <dt>Settings</dt><dd>All match and app settings.</dd>
+      <dt>About</dt><dd>Version, creator and the address of this site.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="settings">
+    <h2 id="settings">Settings</h2>
+    <p>On Settings, press Start to open the list. Up and Down pick a row and Start changes it; a box explains each option. Settings are remembered, so the next match needs only PLAY and the first server.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Setting</th><th scope="col">Options</th></tr></thead>
+      <tbody>
+        <tr><td>Sport</td><td>Padel, Tennis</td></tr>
+        <tr><td>Players</td><td>Doubles, Singles</td></tr>
+        <tr><td>Length</td><td>Single set or best of 3; tennis also best of 5</td></tr>
+        <tr><td>40-40</td><td>Padel: Advantage, Golden, Star. Tennis: Advantage, No-ad</td></tr>
+        <tr><td>Deciding set</td><td>Full set (tie-break at 6-6) or a 10-point tie-break. Not used for a single set</td></tr>
+        <tr><td>Warm-up</td><td>On, Off</td></tr>
+        <tr><td>Record activity</td><td>On (default), Off: score only, no health data</td></tr>
+        <tr><td>GPS</td><td>Off (default), On</td></tr>
+        <tr><td>Touch layout</td><td>Off, On: score by tapping the screen</td></tr>
+        <tr><td>Colour theme</td><td>Blue and red, Clay, Ocean, Dark green</td></tr>
+        <tr><td>Time format</td><td>24 hour, AM/PM</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="play">
+    <h2 id="play">Play a match</h2>
+    <ol class="steps">
+      <li><strong>PLAY.</strong> On the home screen, press Start on PLAY.</li>
+      <li><strong>Warm-up</strong> (if it is on). The game screen shows WARMUP. Press Start when you are ready, or press Up or Down straight away to pick the first server and begin.</li>
+      <li><strong>Who serves?</strong> Up if they serve first, Down if you serve first. The match starts.</li>
+      <li><strong>Play.</strong> After every point press <kbd>Down</kbd> if you won it, <kbd>Up</kbd> if they won it. <kbd>Back</kbd> undoes the last point.</li>
+      <li><strong>Between games.</strong> The score is hidden and a rest timer runs. Score the first point of the next game whenever play starts again. If you take a real break (a drink, a change of ends), press Start to mark that time as rest.</li>
+      <li><strong>End of the match.</strong> When the last set is won, the watch asks <em>End match?</em>: Save or Discard. In single set mode it first asks <em>Another set?</em>: Up for another set (up to 5 in all), Down to finish.</li>
+      <li><strong>Summary.</strong> Four pages: Result, Body, Time and Sets. Then pick Done, or Export to send the match card to your phone.</li>
+    </ol>
+    <p class="note">To stop early, press Start during play to open the menu and choose End match. The watch keeps the last match until you start a new one.</p>
+  </section>
+
+  <section aria-labelledby="controls">
+    <h2 id="controls">Buttons</h2>
+    <p>Padennis uses short presses only. Long presses are left to the watch.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">When</th><th scope="col">Buttons</th></tr></thead>
+      <tbody>
+        <tr><td>Menus and settings</td><td>Up/Down choose, Start confirms, Back returns</td></tr>
+        <tr><td>Warm-up</td><td>Start asks who serves; Up (they serve) or Down (you serve) begins the match</td></tr>
+        <tr><td>We won the point</td><td>Down</td></tr>
+        <tr><td>They won the point</td><td>Up</td></tr>
+        <tr><td>Undo</td><td>Back undoes the last point (points only)</td></tr>
+        <tr><td>Game in play</td><td>Start opens the menu: Resume, Swap server, End match. Recording keeps running</td></tr>
+        <tr><td>Between games</td><td>Up/Down score the first point of the next game; Start marks the break as rest</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>With Touch layout on, tap the bottom half of the screen for your point and the top half for theirs. Back still undoes; a swipe never does.</p>
+    <p class="note">Wrong team serving? Open the menu with Start and choose Swap server. Back does not undo Swap server; choose it again to change it back.</p>
+  </section>
+
+  <section aria-labelledby="screen">
+    <h2 id="screen">Reading the game screen</h2>
+    <figure class="watch">
+      <svg viewBox="0 0 340 340" role="img" aria-labelledby="watch-title">
+        <title id="watch-title">Simplified game screen: THEM on top with 15, US below with 30, the bottom right court side in ball green because US serves from the right.</title>
+        <defs>
+          <radialGradient id="face" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#14361f"/>
+            <stop offset="0.75" stop-color="#0a1f12"/>
+            <stop offset="1" stop-color="#020604"/>
+          </radialGradient>
+        </defs>
+        <circle cx="170" cy="170" r="168" fill="url(#face)"/>
+        <!-- Court sides: THEM top (light red), US bottom (light blue), serving side green and thicker. -->
+        <path d="M 30 150 A 140 140 0 0 1 160 30" fill="none" stroke="#FF8F8A" stroke-width="10"/>
+        <path d="M 180 30 A 140 140 0 0 1 310 150" fill="none" stroke="#FF8F8A" stroke-width="10"/>
+        <path d="M 30 190 A 140 140 0 0 0 160 310" fill="none" stroke="#7CC4FF" stroke-width="10"/>
+        <path d="M 180 310 A 140 140 0 0 0 310 190" fill="none" stroke="#C6E22E" stroke-width="18"/>
+        <circle cx="170" cy="170" r="146" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.7"/>
+        <line x1="40" y1="170" x2="300" y2="170" stroke="#fff" stroke-width="1.5"/>
+        <text x="170" y="74" text-anchor="middle" class="w-team" fill="#FF8F8A">THEM</text>
+        <text x="170" y="132" text-anchor="middle" class="w-score">15</text>
+        <text x="62" y="160" class="w-small">PADEL</text>
+        <text x="62" y="188" class="w-small">GOLDEN</text>
+        <text x="146" y="162" text-anchor="middle" class="w-set" fill="#7CC4FF">6</text>
+        <text x="146" y="190" text-anchor="middle" class="w-set" fill="#7CC4FF">4</text>
+        <text x="174" y="162" text-anchor="middle" class="w-set" fill="#FFC83D">2</text>
+        <text x="174" y="190" text-anchor="middle" class="w-set" fill="#FFC83D">3</text>
+        <text x="202" y="162" text-anchor="middle" class="w-set" fill="#8A918B">-</text>
+        <text x="202" y="190" text-anchor="middle" class="w-set" fill="#8A918B">-</text>
+        <text x="278" y="160" text-anchor="end" class="w-small"><tspan fill="#FF4D4D">&#9829;</tspan> 142</text>
+        <text x="278" y="188" text-anchor="end" class="w-small">41:07</text>
+        <text x="170" y="240" text-anchor="middle" class="w-score">30</text>
+        <text x="170" y="270" text-anchor="middle" class="w-team" fill="#7CC4FF">US</text>
+        <text x="170" y="294" text-anchor="middle" class="w-small">18:42</text>
+      </svg>
+      <figcaption>A simplified drawing, not a screenshot.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>THEM on top, US below.</strong> Each half shows that team's points: 0, 15, 30, 40, and AD for advantage.</li>
+      <li><strong>The ring is the court.</strong> Its four sides are the two halves of each team's court, as seen from your side. The side the server serves from is ball green and thicker. In the drawing, US serve from the right.</li>
+      <li><strong>Golden point:</strong> all four sides turn gold, and a message says the receivers choose the side.</li>
+      <li><strong>Star point:</strong> two stars by THEM's score count the 40-40s in the game. The third 40-40 is a golden point.</li>
+      <li><strong>Middle band:</strong> sport and 40-40 rule on the left; heart rate and match time on the right; a column per set in the middle (gold = current set, team colour = set winner, grey dash = still to come).</li>
+      <li><strong>Under US:</strong> the time of day.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="rules">
+    <h2 id="rules">Scoring rules</h2>
+    <ul>
+      <li>Games go 0, 15, 30, 40, game. At 40-40 the 40-40 setting decides: advantage, golden point (first 40-40 decides), star point (third 40-40 is golden) or no-ad (tennis).</li>
+      <li>A set is first to 6 games, win by 2, with a 7-point tie-break at 6-6 (first to 7, win by 2).</li>
+      <li>The deciding set is a full set or, if you choose, a 10-point tie-break (win by 2).</li>
+      <li>The serve changes team every game. Each game starts from the right side, then alternates every point.</li>
+      <li>In a tie-break, the next server serves 1 point from the right, then each server serves 2, starting from the left. The team that received first in the tie-break serves first in the next set.</li>
+      <li>In doubles the app follows which team serves, not which player.</li>
+      <li>Extra sets in single set mode: more sets won wins. Level on sets, the winner of the last set wins; it is a draw only if the last set is level too.</li>
+    </ul>
+    <p class="note">Rules follow the <a href="https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf">FIP Rules of Padel</a> and the <a href="https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf">ITF Rules of Tennis</a>. Padennis does not ask you to change ends; it works whichever end you play from.</p>
+  </section>
+
+  <section aria-labelledby="recording">
+    <h2 id="recording">Activity recording</h2>
+    <p>With Record activity on, the watch records the whole match and saves it as a padel or tennis activity (tennis on watches without padel) with time, heart rate, calories, and distance when GPS is on. It syncs to Garmin Connect like any other activity.</p>
+    <ul>
+      <li><strong>Warm-up lap:</strong> from PLAY until you press Start in the warm-up.</li>
+      <li><strong>Game laps:</strong> one per game; a tie-break is one game.</li>
+      <li><strong>Rest laps:</strong> a break you marked with Start between games, and the time on <em>Another set?</em>. A break you did not mark stays in the next game's lap.</li>
+    </ul>
+    <p>Garmin Connect's averages include warm-up and rest. The Padennis summary also shows play-only figures, such as heart rate during play and how much it drops while you rest.</p>
+  </section>
+
+  <section aria-labelledby="card">
+    <h2 id="card">Match card on your phone</h2>
+    <ol>
+      <li>After the summary, pick <strong>Export</strong> on the watch.</li>
+      <li>Your phone gets a notification through Garmin Connect. Accept it.</li>
+      <li>The match card page opens. Pick a template and a style, then save or share the image.</li>
+    </ol>
+    <p>No phone nearby? Export again later from Last match: the watch keeps the last match until a new one starts.</p>
+    <p class="cta"><a href="export/#demo">See an example match card</a></p>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <p class="summary">Padennis sends nothing to its developer. No account, no analytics, no server of its own. The match card is drawn on your phone from the link, and the page stores nothing.</p>
+    <p><a href="privacy/">Read the privacy page</a></p>
+  </section>
+
+  <section aria-labelledby="help">
+    <h2 id="help">Help and feedback</h2>
+    <p>Found a problem or have an idea? Open an issue at <a href="https://github.com/TheKeiben/padennis-site/issues">github.com/TheKeiben/padennis-site/issues</a>. Issues are public, so do not post personal or health details.</p>
+  </section>
+
+  <footer>
+    <p>Padennis by TheKeiben.</p>
+    <p class="note">Padennis is an independent app and is not affiliated with or endorsed by Garmin.</p>
+  </footer>
+</main>
+</body>
+</html>
