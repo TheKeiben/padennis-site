@@ -8,6 +8,7 @@
 
   var M = root.PadennisMatch;
   var W = 252, H = 448, PAD = 18;
+  var CREATOR = 'TheKeiben';
   var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
   var STYLES = {
@@ -15,25 +16,29 @@
       name: 'Dark', swatch: '#06200f',
       bg: ['#0f3a1c', '#06200f', '#000000'],
       fg: '#ffffff', muted: '#9fb3a4', us: '#7cc4ff', them: '#ff8f8a', gold: '#ffc83d',
-      track: '#1c3b27', heart: '#ff4d4d', warm: '#ffffff', play: '#c6e22e', rest: '#5d6b61'
+      track: '#1c3b27', heart: '#ff4d4d', warm: '#ffffff', play: '#c6e22e', rest: '#5d6b61',
+      logo: ['#c6e22e', '#ffffff']
     },
     light: {
       name: 'Light', swatch: '#f7f4ec',
       bg: '#f7f4ec',
       fg: '#14231a', muted: '#6b766e', us: '#1f6fc0', them: '#d2453f', gold: '#e0a100',
-      track: '#e1dccd', heart: '#d2453f', warm: '#14231a', play: '#6f8f00', rest: '#b9b3a2'
+      track: '#e1dccd', heart: '#d2453f', warm: '#14231a', play: '#6f8f00', rest: '#b9b3a2',
+      logo: ['#14231a', '#c6e22e']
     },
     court: {
       name: 'Court', swatch: '#2f7a43',
       bg: '#2f7a43', courtLines: true,
       fg: '#ffffff', muted: '#cfe8d4', us: '#cfe8ff', them: '#ffd2cd', gold: '#ffe35c',
-      track: '#25633a', heart: '#ffd2cd', warm: '#ffffff', play: '#ffe35c', rest: '#1d5530'
+      track: '#25633a', heart: '#ffd2cd', warm: '#ffffff', play: '#ffe35c', rest: '#1d5530',
+      logo: ['#c6e22e', '#ffffff']
     },
     bold: {
       name: 'Bold', swatch: '#ffd400', bigScore: 1.3,
       bg: '#ffd400',
       fg: '#111111', muted: '#5b4d00', us: '#0a49c9', them: '#d6191a', gold: '#111111',
-      track: '#f0bf00', heart: '#d6191a', warm: '#ffffff', play: '#111111', rest: '#b89a00'
+      track: '#f0bf00', heart: '#d6191a', warm: '#ffffff', play: '#111111', rest: '#b89a00',
+      logo: ['#111111', '#111111']
     }
   };
 
@@ -171,9 +176,90 @@
     text(ctx, M.dateText(m.date), W - PAD, PAD, 10, 800, st.muted, 'right', 1);
   }
 
+  // Creator logo (assets/logo/creator-logo.svg) drawn as a shape, h card units tall, top left at x, y.
+  function creatorLogo(ctx, x, y, h, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(h / 127, h / 127);
+    ctx.translate(-166, -204);
+    ctx.beginPath();
+    ctx.moveTo(166, 232); ctx.lineTo(255, 232); ctx.lineTo(255, 204); ctx.lineTo(382, 204);
+    ctx.lineTo(382, 331); ctx.lineTo(166, 331); ctx.closePath();
+    ctx.clip();
+    ctx.strokeStyle = color;
+    ctx.lineJoin = 'miter';
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(171.5, 331); ctx.lineTo(171.5, 237.5); ctx.lineTo(260.5, 237.5);
+    ctx.moveTo(260.5, 331); ctx.lineTo(260.5, 209.5); ctx.lineTo(376.5, 209.5);
+    ctx.lineTo(376.5, 325.5); ctx.lineTo(166, 325.5);
+    ctx.stroke();
+    ctx.lineWidth = 15;
+    ctx.beginPath();
+    ctx.moveTo(171.5, 237.5); ctx.lineTo(260.5, 325.5); ctx.lineTo(376.5, 209.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Padennis app logo (assets/logo/padennis-logo.svg), size card units square, top left at x, y.
+  // A one-line ball whose seam closes into a D, drawn as shapes so it needs no image file.
+  // colors: [line, D]. Geometry is in the SVG's units (viewBox 8 8 84 84).
+  function appLogo(ctx, x, y, size, colors) {
+    var PI = Math.PI;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size / 84, size / 84);
+    ctx.translate(-8, -8);
+    ctx.strokeStyle = colors[0];
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.arc(50, 32, 18, -PI / 2, PI / 2, false);
+    ctx.arc(50, 68, 18, -PI / 2, PI / 2, true);
+    ctx.arc(50, 50, 36, PI / 2, 2 * PI, false);
+    ctx.stroke();
+    // The D: inside a circle parallel to the outer line, outside the lower seam circle,
+    // on the near side of a radial cut at 200 degrees.
+    var a = 200 * PI / 180, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
+    var ox = 50 - nx * 4.75, oy = 50 - ny * 4.75;
+    ctx.beginPath();
+    ctx.arc(50, 50, 26.5, 0, 2 * PI);
+    ctx.clip();
+    ctx.beginPath();
+    ctx.rect(-100, -100, 300, 300);
+    ctx.arc(50, 68, 27.5, 0, 2 * PI);
+    ctx.clip('evenodd');
+    ctx.beginPath();
+    ctx.moveTo(ox - dx * 200, oy - dy * 200);
+    ctx.lineTo(ox + dx * 200, oy + dy * 200);
+    ctx.lineTo(ox + dx * 200 + nx * 400, oy + dy * 200 + ny * 400);
+    ctx.lineTo(ox - dx * 200 + nx * 400, oy - dy * 200 + ny * 400);
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = colors[1];
+    ctx.fillRect(0, 0, 50, 100);
+    ctx.beginPath();
+    ctx.arc(50, 32, 8.5, 0, 2 * PI);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function footer(ctx, m, st) {
     var y = H - 16 - 12;
-    text(ctx, 'PADENNIS', PAD, y, 10, 800, st.muted, 'left', 1);
+    // App logo, centred on the PADENNIS capitals, then the app name.
+    var logo = 11;
+    appLogo(ctx, PAD, y + 5 - logo / 2, logo, st.logo);
+    var nameX = PAD + logo + 4;
+    var x = nameX + text(ctx, 'PADENNIS', nameX, y, 10, 800, st.muted, 'left', 1) + 6;
+    // Creator credit after the app name, a little faded: "by <name>" then the creator logo,
+    // both on the PADENNIS baseline.
+    var logoH = 7.4, baseline = y + 10 * 0.86;
+    ctx.save();
+    ctx.globalAlpha = 0.75;
+    x += text(ctx, 'by ' + CREATOR, x, baseline - 9 * 0.86, 9, 600, st.muted, 'left') + 3.5;
+    creatorLogo(ctx, x, baseline - logoH, logoH, st.muted);
+    ctx.restore();
     if (m.time) text(ctx, M.hoursMinutes(m.time.total), W - PAD, y, 10, 800, st.muted, 'right', 1);
   }
 
