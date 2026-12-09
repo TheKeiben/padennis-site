@@ -1,6 +1,6 @@
 # Padennis site
 
-Public pages for **Padennis**, a free Garmin Connect IQ watch app that counts tennis and padel points, shows who serves and from which side, records the match as a Garmin activity and makes a match card to share.
+Public pages for **Padennis**, a free Garmin Connect IQ watch app that counts padel and tennis points, shows who serves and from which side, records the match as a Garmin activity and makes a match card to share.
 
 Live at https://thekeiben.github.io/padennis-site/ (GitHub Pages).
 
