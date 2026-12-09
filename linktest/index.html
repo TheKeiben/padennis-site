@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Padennis link check</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 16px; background: #10160f; color: #eef2ec; }
+  h1 { font-size: 20px; }
+  .verdict { font-size: 22px; font-weight: bold; padding: 12px; border-radius: 8px; }
+  .ok { background: #1d5a2e; }
+  .bad { background: #7a1f1c; }
+  dt { color: #9aa39a; margin-top: 10px; }
+  dd { margin: 0; word-break: break-all; font-family: ui-monospace, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Padennis link check</h1>
+<p class="verdict" id="verdict">Checking...</p>
+<dl id="details"></dl>
+<p>Take a screenshot of this page for the test notes. This page stores nothing and sends nothing.</p>
+<script src="linktest.js"></script>
+</body>
+</html>
