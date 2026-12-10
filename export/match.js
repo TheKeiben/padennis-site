@@ -6,6 +6,9 @@
 (function (root) {
   'use strict';
 
+  var I = typeof module !== 'undefined' && module.exports ? require('./i18n.js') : root.PadennisI18n;
+  var T = I.t;
+
   var VERSION = 1;
   var MAX_SETS = 5;
 
@@ -95,6 +98,8 @@
     if (params.get('v') !== String(VERSION)) throw new ParseError('This link was made by a newer version of Padennis');
 
     var match = {
+      // Language of the watch app (lg=es); anything else is English.
+      lang: params.get('lg') === 'es' ? 'es' : 'en',
       sport: choice(params, 'sp', SPORTS, true),
       players: choice(params, 'pl', PLAYERS, false),
       length: choice(params, 'fm', LENGTHS, false),
@@ -175,18 +180,18 @@
 
   function dateText(d) {
     if (!d) return '';
-    return d.day + ' ' + MONTHS[d.month - 1] + ' ' + d.year;
+    return d.day + ' ' + T(MONTHS[d.month - 1]) + ' ' + d.year;
   }
 
   function sportLine(m) {
-    var s = SPORTS[m.sport].toUpperCase();
-    return m.players ? s + ' · ' + PLAYERS[m.players].toUpperCase() : s;
+    var s = T(SPORTS[m.sport]).toUpperCase();
+    return m.players ? s + ' · ' + T(PLAYERS[m.players]).toUpperCase() : s;
   }
 
   function formatLine(m) {
     var bits = [];
-    if (m.length) bits.push(LENGTHS[m.length]);
-    if (m.deuce) bits.push(DEUCE[m.deuce]);
+    if (m.length) bits.push(T(LENGTHS[m.length]));
+    if (m.deuce) bits.push(T(DEUCE[m.deuce]));
     return bits.join(' · ');
   }
 
@@ -196,7 +201,7 @@
   }
 
   function resultWord(m) {
-    return m.result === 'W' ? 'WON' : m.result === 'L' ? 'LOST' : 'DRAW';
+    return T(m.result === 'W' ? 'WON' : m.result === 'L' ? 'LOST' : 'DRAW');
   }
 
   // Set scores, US first: "6-4 · 3-6 · 10-7"
@@ -205,7 +210,7 @@
   }
 
   function decidingPointLabel(m) {
-    return DECIDING_POINT_LABEL[m.deuce] || 'DECIDING POINTS';
+    return T(DECIDING_POINT_LABEL[m.deuce] || 'DECIDING POINTS');
   }
 
   var api = {

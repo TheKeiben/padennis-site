@@ -7,6 +7,7 @@
   'use strict';
 
   var M = root.PadennisMatch;
+  var T = root.PadennisI18n.t;
   var W = 252, H = 448, PAD = 18;
   var CREATOR = 'TheKeiben';
   var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
@@ -63,7 +64,11 @@
   }
 
   // Draws runs of text [{t, c}] on one line. align: left | center | right.
+  // Every text run passes through the page language (English text is the key).
   function runs(ctx, list, x, y, size, weight, align, letter) {
+    list = list.map(function (r) {
+      return r.icon ? r : { t: T(r.t), c: r.c, size: r.size };
+    });
     font(ctx, size, weight);
     spacing(ctx, letter);
     var widths = list.map(function (r) {
@@ -257,7 +262,7 @@
     var logoH = 7.4, baseline = y + 10 * 0.86;
     ctx.save();
     ctx.globalAlpha = 0.75;
-    x += text(ctx, 'by ' + CREATOR, x, baseline - 9 * 0.86, 9, 600, st.muted, 'left') + 3.5;
+    x += text(ctx, T('by') + ' ' + CREATOR, x, baseline - 9 * 0.86, 9, 600, st.muted, 'left') + 3.5;
     creatorLogo(ctx, x, baseline - logoH, logoH, st.muted);
     ctx.restore();
     if (m.time) text(ctx, M.hoursMinutes(m.time.total), W - PAD, y, 10, 800, st.muted, 'right', 1);
@@ -266,6 +271,11 @@
   // Colour of the side that won the match; plain text colour for a draw.
   function winnerColor(m, st) {
     return m.result === 'W' ? st.us : m.result === 'L' ? st.them : st.fg;
+  }
+
+  // 'us' or 'them' for the side that won the match, null for a draw.
+  function winnerSide(m) {
+    return m.result === 'W' ? 'us' : m.result === 'L' ? 'them' : null;
   }
 
   function setColor(us, them, side, st) {
@@ -311,7 +321,9 @@
       text(ctx, r.name, x0, r.y + 2 + (size - 9) / 2 + 1, 9, 700, nameColor, 'left');
       var cx = x0 + nameW;
       cols.forEach(function (c, i) {
-        var color = c.match ? winnerColor(m, st) : setColor(c.us, c.them, r.side, st);
+        // MATCH column: only the winner's number takes its team colour.
+        var color = c.match ? (r.side === winnerSide(m) ? winnerColor(m, st) : st.fg)
+          : setColor(c.us, c.them, r.side, st);
         text(ctx, c[r.side], cx + widths[i] / 2, r.y + 2, size, 800, color, 'center');
         cx += widths[i];
       });
@@ -459,8 +471,8 @@
     hline(ctx, PAD, W - PAD, y, st.track);
     y += 12;
     var bits = [];
-    if (m.games) bits.push('Games ' + m.games.us + ' – ' + m.games.them);
-    if (m.points) bits.push('Points ' + m.points.us + ' – ' + m.points.them);
+    if (m.games) bits.push(T('Games') + ' ' + m.games.us + ' – ' + m.games.them);
+    if (m.points) bits.push(T('Points') + ' ' + m.points.us + ' – ' + m.points.them);
     if (bits.length) text(ctx, bits.join(' · '), W / 2, y, 11, 700, st.muted, 'center');
   };
 
@@ -519,7 +531,7 @@
     });
     if (m.avgRest !== null) {
       y += 6;
-      text(ctx, 'Average rest ' + M.minutesSeconds(m.avgRest), W / 2, y, 12, 700, st.muted, 'center');
+      text(ctx, T('Average rest') + ' ' + M.minutesSeconds(m.avgRest), W / 2, y, 12, 700, st.muted, 'center');
     }
   };
 
