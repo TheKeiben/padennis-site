@@ -7,6 +7,20 @@
 
   var M = window.PadennisMatch;
   var C = window.PadennisCards;
+  var I = window.PadennisI18n;
+  var T = I.t;
+
+  // Page text in the current language: elements marked data-i18n, the title and lang.
+  function translatePage() {
+    document.documentElement.lang = I.get();
+    document.title = T('Padennis match card');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (node) {
+      node.textContent = T(node.getAttribute('data-i18n'));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-label]'), function (node) {
+      node.setAttribute('aria-label', T(node.getAttribute('data-i18n-label')));
+    });
+  }
 
   // Example match used by the "see an example card" link (#demo).
   var DEMO = 'v=1&sp=P&pl=D&fm=3&dc=T&dd=G&dt=20261207&r=W' +
@@ -49,7 +63,8 @@
   function draw() {
     C.render(el.canvas, state.match, state.template, state.style);
     var t = C.TEMPLATES.filter(function (x) { return x.id === state.template; })[0];
-    el.canvas.setAttribute('aria-label', 'Match card, ' + t.name + ' template, ' + C.STYLES[state.style].name + ' style');
+    el.canvas.setAttribute('aria-label', T('Match card, $1 template, $2 style')
+      .replace('$1', T(t.name)).replace('$2', T(C.STYLES[state.style].name)));
   }
 
   function buildControls() {
@@ -58,7 +73,7 @@
       state.template = id;
       buildControls();
       draw();
-    }, function (b, t) { b.textContent = t.name; });
+    }, function (b, t) { b.textContent = T(t.name); });
     var picked = el.templates.querySelector('[aria-checked="true"]');
     if (picked && picked.scrollIntoView) picked.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
@@ -69,8 +84,8 @@
       draw();
     }, function (b, s) {
       b.style.background = s.style.swatch;
-      b.setAttribute('aria-label', s.style.name + ' style');
-      b.title = s.style.name;
+      b.setAttribute('aria-label', T('$1 style').replace('$1', T(s.style.name)));
+      b.title = T(s.style.name);
     });
   }
 
@@ -101,7 +116,7 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
-      say('Image saved. If nothing downloaded, press and hold the card to save it.');
+      say(T('Image saved. If nothing downloaded, press and hold the card to save it.'));
     }).catch(function (e) { say(e.message); });
   }
 
@@ -122,7 +137,7 @@
       say('');
     }).catch(function (e) {
       if (e && e.name === 'AbortError') return;
-      say('Sharing did not work here. Use Save image instead.');
+      say(T('Sharing did not work here. Use Save image instead.'));
     });
   }
 
@@ -131,9 +146,17 @@
     try {
       state.match = M.parse(data);
     } catch (e) {
-      if (e instanceof M.ParseError) return showError(e.message + '.');
+      if (e instanceof M.ParseError) {
+        I.set(I.fromBrowser(navigator.languages || [navigator.language]));
+        translatePage();
+        // Known messages are translated; the technical ones become one Spanish line.
+        var known = I.get() !== 'es' || Object.prototype.hasOwnProperty.call(I.ES, e.message);
+        return showError((known ? T(e.message) : T('The link is damaged')) + '.');
+      }
       throw e;
     }
+    I.set(state.match.lang);
+    translatePage();
     // Fall back to Result if the current template is not available for this match.
     if (!C.templatesFor(state.match).some(function (t) { return t.id === state.template; })) {
       state.template = 'result';

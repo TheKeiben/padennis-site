@@ -11,29 +11,30 @@
 </head>
 <body>
 <main>
-  <h1>Your match card</h1>
+  <h1 data-i18n="Your match card">Your match card</h1>
 
   <section id="card-view" hidden>
     <div class="card-frame">
       <canvas id="card" width="1080" height="1920" role="img" aria-label="Match card"></canvas>
     </div>
 
-    <div class="chips" id="templates" role="radiogroup" aria-label="Template"></div>
-    <div class="styles" id="styles" role="radiogroup" aria-label="Style"></div>
+    <div class="chips" id="templates" role="radiogroup" aria-label="Template" data-i18n-label="Template"></div>
+    <div class="styles" id="styles" role="radiogroup" aria-label="Style" data-i18n-label="Style"></div>
 
     <div class="actions">
-      <button type="button" id="save" class="primary">Save image</button>
-      <button type="button" id="share" class="secondary" hidden>Share</button>
+      <button type="button" id="save" class="primary" data-i18n="Save image">Save image</button>
+      <button type="button" id="share" class="secondary" hidden data-i18n="Share">Share</button>
     </div>
     <p class="note" id="status" role="status"></p>
-    <p class="note">This page stores nothing and sends nothing. Your match data stays in the link.</p>
+    <p class="note" data-i18n="This page stores nothing and sends nothing. Your match data stays in the link.">This page stores nothing and sends nothing. Your match data stays in the link.</p>
   </section>
 
   <section id="error-view" hidden>
     <p id="error-text" class="error"></p>
-    <p class="note">Open this page from the Padennis notification on your phone. You can also <a href="#demo" id="demo-link">see an example card</a>.</p>
+    <p class="note"><span data-i18n="Open this page from the Padennis notification on your phone. You can also">Open this page from the Padennis notification on your phone. You can also</span> <a href="#demo" id="demo-link" data-i18n="see an example card">see an example card</a>.</p>
   </section>
 </main>
+<script src="i18n.js"></script>
 <script src="match.js"></script>
 <script src="cards.js"></script>
 <script src="app.js"></script>
