@@ -27,7 +27,9 @@
     '&s=6.4.2040.140,3.6.1860.145,10.7.660.151.T&pt=61.68&gm=10.9&gp=4.19' +
     '&t=5040.480.3480.1080&ar=45&hr=142.171.18&kc=610&m=2800';
 
-  var state = { match: null, template: 'result', style: 'dark' };
+  // The page starts in the phone's language; the language button changes it for
+  // this visit only (the page stores nothing).
+  var state = { match: null, template: 'result', style: 'dark', lang: 'en' };
   var el = {};
 
   function $(id) { return document.getElementById(id); }
@@ -143,20 +145,20 @@
 
   function load() {
     var data = linkData();
+    I.set(state.lang);
+    translatePage();
     try {
       state.match = M.parse(data);
     } catch (e) {
       if (e instanceof M.ParseError) {
-        I.set(I.fromBrowser(navigator.languages || [navigator.language]));
-        translatePage();
-        // Known messages are translated; the technical ones become one Spanish line.
-        var known = I.get() !== 'es' || Object.prototype.hasOwnProperty.call(I.ES, e.message);
+        state.match = null;
+        // Known messages are translated; the technical ones become one translated line.
+        var table = I.TABLES[I.get()];
+        var known = !table || Object.prototype.hasOwnProperty.call(table, e.message);
         return showError((known ? T(e.message) : T('The link is damaged')) + '.');
       }
       throw e;
     }
-    I.set(state.match.lang);
-    translatePage();
     // Fall back to Result if the current template is not available for this match.
     if (!C.templatesFor(state.match).some(function (t) { return t.id === state.template; })) {
       state.template = 'result';
@@ -176,6 +178,21 @@
     el.errorView = $('error-view');
     el.errorText = $('error-text');
     el.status = $('status');
+
+    var picker = $('lang');
+    state.lang = I.fromBrowser(navigator.languages || [navigator.language]);
+    I.LANGUAGES.forEach(function (l) {
+      var o = document.createElement('option');
+      o.value = l.code;
+      o.lang = l.code;
+      o.textContent = l.name;
+      picker.appendChild(o);
+    });
+    picker.value = state.lang;
+    picker.addEventListener('change', function () {
+      state.lang = picker.value;
+      load();
+    });
 
     $('save').addEventListener('click', save);
     var shareButton = $('share');
