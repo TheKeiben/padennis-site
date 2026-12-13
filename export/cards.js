@@ -302,7 +302,7 @@
       return Math.max(lw, ctx.measureText(String(c.us)).width, ctx.measureText(String(c.them)).width) + 16;
     });
     font(ctx, 9, 700);
-    var nameW = Math.max(ctx.measureText('THEM').width, ctx.measureText('US').width) + 6;
+    var nameW = Math.max(ctx.measureText(T('THEM')).width, ctx.measureText(T('US')).width) + 6;
     var total = nameW + widths.reduce(function (a, b) { return a + b; }, 0);
     var x0 = (W - total) / 2;
     var headH = 13, rowH = Math.round(size * 1.45) + 4;

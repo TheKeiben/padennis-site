@@ -98,8 +98,9 @@
     if (params.get('v') !== String(VERSION)) throw new ParseError('This link was made by a newer version of Padennis');
 
     var match = {
-      // Language of the watch app (lg=es); anything else is English.
-      lang: params.get('lg') === 'es' ? 'es' : 'en',
+      // Language of the watch app (lg=es, fr, it or pt); anything else is English.
+      // The page itself starts in the phone's language (app.js).
+      lang: I.supported(params.get('lg') || '') ? params.get('lg') : 'en',
       sport: choice(params, 'sp', SPORTS, true),
       players: choice(params, 'pl', PLAYERS, false),
       length: choice(params, 'fm', LENGTHS, false),
