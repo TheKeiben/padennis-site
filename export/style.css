@@ -80,7 +80,7 @@ section[hidden] { display: none; }
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid #aaa;
+  border: 1px solid #767676;
   padding: 0;
   cursor: pointer;
 }
