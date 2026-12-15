@@ -70,6 +70,10 @@
   }
 
   function buildControls() {
+    // The buttons are rebuilt on every pick; keep keyboard focus on the picked one.
+    var focused = document.activeElement;
+    var refocus = focused && focused.parentNode && focused.dataset
+      ? { group: focused.parentNode, id: focused.dataset.id } : null;
     var templates = C.templatesFor(state.match);
     radio(el.templates, templates, state.template, function (id) {
       state.template = id;
@@ -89,6 +93,11 @@
       b.setAttribute('aria-label', T('$1 style').replace('$1', T(s.style.name)));
       b.title = T(s.style.name);
     });
+
+    if (refocus && (refocus.group === el.templates || refocus.group === el.styles)) {
+      var again = refocus.group.querySelector('[data-id="' + refocus.id + '"]');
+      if (again) again.focus();
+    }
   }
 
   function fileName() {
