@@ -10,6 +10,7 @@ Live at https://thekeiben.github.io/padennis-site/ (GitHub Pages).
 | [`/export/`](https://thekeiben.github.io/padennis-site/export/#demo) | The match card page the watch opens on your phone. [`/export/#demo`](https://thekeiben.github.io/padennis-site/export/#demo) shows an example match |
 | [`/privacy/`](https://thekeiben.github.io/padennis-site/privacy/) | Privacy policy |
 | [`/terms/`](https://thekeiben.github.io/padennis-site/terms/) | Terms of use |
+| [`/accessibility/`](https://thekeiben.github.io/padennis-site/accessibility/) | Accessibility statement |
 
 The pages are plain HTML, CSS and JavaScript with no build step. They store nothing, load nothing from other sites and send nothing anywhere. The match data in an export link sits after the `#`, which browsers do not send to the web host.
 
