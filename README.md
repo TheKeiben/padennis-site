@@ -16,11 +16,11 @@ The pages are plain HTML, CSS and JavaScript with no build step. They store noth
 
 ## Status
 
-Padennis is in the Connect IQ Store. Search for Padennis in the Connect IQ app on your phone.
+Padennis is in the [Connect IQ Store](https://apps.garmin.com/en-US/apps/038729be-d8cb-4f2c-8775-149115fda67c).
 
 ## Help and feedback
 
-Open an [issue](https://github.com/TheKeiben/padennis-site/issues). Issues are public, so do not post personal or health details.
+Open an [issue](https://github.com/TheKeiben/padennis-site/issues). Issues are public, so do not post personal or health details. For anything private, email TheKeiben@gmail.com.
 
 ## How this repository is updated
 
