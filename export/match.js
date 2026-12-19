@@ -1,6 +1,8 @@
 /*
  * Padennis export page: reads match data from the link.
- * The link format is defined in docs/export-link.md (version 1).
+ * The link format is defined in docs/export-link.md (version 1 for padel and tennis,
+ * version 2 for beach volleyball and table tennis, version 3 for all the matches of one
+ * activity).
  * Pure logic, no DOM access, so it runs in the browser and in Node tests.
  */
 (function (root) {
@@ -9,12 +11,17 @@
   var I = typeof module !== 'undefined' && module.exports ? require('./i18n.js') : root.PadennisI18n;
   var T = I.t;
 
-  var VERSION = 1;
-  var MAX_SETS = 5;
+  var VERSION = 3;
+  // The watch keeps the last 5 matches.
+  var MAX_MATCHES = 5;
+  // Table tennis has up to 7 games; the other sports up to 5 sets.
+  var MAX_SETS = 7;
 
-  var SPORTS = { P: 'Padel', T: 'Tennis' };
+  var SPORTS = { P: 'Padel', T: 'Tennis', B: 'Beach volleyball', TT: 'Table tennis' };
+  // Sports whose set scores are points (no games, no 40-40 rule): link version 2.
+  var RALLY = { B: 1, TT: 1 };
   var PLAYERS = { D: 'Doubles', S: 'Singles' };
-  var LENGTHS = { '1': 'Single set', '3': 'Best of 3', '5': 'Best of 5' };
+  var LENGTHS = { '1': 'Single set', '3': 'Best of 3', '5': 'Best of 5', '7': 'Best of 7' };
   var DEUCE = { A: 'Advantage', G: 'Golden point', S: 'Star point', N: 'No-ad' };
   var DECIDING_POINT_LABEL = { G: 'GOLDEN POINTS', S: 'STAR POINTS', N: 'DECIDING POINTS' };
   var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -88,6 +95,34 @@
     });
   }
 
+  // Version 3: "W.5040.6.4.3.6,L.4080.3.6" = result, seconds, then US and THEM of each set.
+  function parseSession(text, maxSets) {
+    if (!text) throw new ParseError('Missing "ma"');
+    var raw = text.split(',');
+    if (raw.length > MAX_MATCHES) throw new ParseError('Too many matches in "ma"');
+    return raw.map(function (one) {
+      var p = parts(one, 'ma', 2, 2 + 2 * maxSets);
+      if (!/^[WLD]$/.test(p[0]) || p.length % 2) throw new ParseError('Bad match in "ma"');
+      var sets = [];
+      for (var i = 2; i < p.length; i += 2) {
+        var us = int(p[i], 'ma', 99), them = int(p[i + 1], 'ma', 99);
+        if (us === null || them === null) throw new ParseError('Missing set score in "ma"');
+        sets.push({ us: us, them: them });
+      }
+      return { result: p[0], seconds: int(p[1], 'ma', 86400), sets: sets, setsWon: countSets(sets) };
+    });
+  }
+
+  // Sets won are counted from the set scores; the match tie-break counts as a set.
+  function countSets(sets) {
+    var won = { us: 0, them: 0 };
+    sets.forEach(function (s) {
+      if (s.us > s.them) won.us++;
+      else if (s.them > s.us) won.them++;
+    });
+    return won;
+  }
+
   /*
    * Turns the query string or fragment ("v=1&sp=P&...") into a match object.
    * Accepts a string (with or without a leading "?" or "#") or a URLSearchParams.
@@ -95,8 +130,10 @@
   function parse(input) {
     var params = typeof input === 'string' ? new URLSearchParams(input.replace(/^[#?]/, '')) : input;
     if (!params || !params.has('v')) throw new ParseError('No match data in the link');
-    if (params.get('v') !== String(VERSION)) throw new ParseError('This link was made by a newer version of Padennis');
+    var version = params.get('v');
+    if (version !== '1' && version !== '2' && version !== '3') throw new ParseError('This link was made by a newer version of Padennis');
 
+    var several = version === '3';
     var match = {
       // Language of the watch app (lg=es, fr, it or pt); anything else is English.
       // The page itself starts in the phone's language (app.js).
@@ -107,8 +144,13 @@
       deciding: choice(params, 'dc', { F: 1, T: 1 }, false),
       deuce: choice(params, 'dd', DEUCE, false),
       date: params.has('dt') ? parseDate(params.get('dt')) : null,
-      result: choice(params, 'r', { W: 1, L: 1, D: 1 }, true),
-      sets: parseSets(params.get('s')),
+      result: choice(params, 'r', { W: 1, L: 1, D: 1 }, !several),
+      sets: several ? [] : parseSets(params.get('s')),
+      // Version 3: the matches of the activity, and the number of the first one.
+      session: null,
+      firstNumber: 1,
+      // Points card: three pairs, see docs/export-link.md (ps).
+      pointStats: null,
       points: pair(params, 'pt', 9999),
       games: pair(params, 'gm', 999),
       decidingPoints: null,
@@ -118,11 +160,32 @@
       kcal: null,
       metres: null
     };
+    if (several) {
+      match.session = parseSession(params.get('ma'), match.sport === 'TT' ? 7 : 5);
+      match.firstNumber = int(params.get('no'), 'no', 9999) || 1;
+      match.time = { total: match.session.reduce(function (a, one) { return a + (one.seconds || 0); }, 0) };
+      match.setsWon = { us: 0, them: 0 };
+      return match;
+    }
+    // Version 1 is padel and tennis only, with up to 5 sets.
+    if (version === '1' && (RALLY[match.sport] || match.sets.length > 5)) throw new ParseError('The link is damaged');
+    if (match.sport !== 'TT' && match.sets.length > 5) throw new ParseError('Too many sets in "s"');
+    if (RALLY[match.sport]) {
+      // No games, no 40-40 rule and no deciding-set rule in these sports.
+      match.games = null;
+      match.deuce = null;
+      match.deciding = null;
+    }
 
     if (params.has('gp')) {
       var gp = pair(params, 'gp', 999);
       if (gp.us > gp.them) throw new ParseError('"gp" won is more than played');
       match.decidingPoints = { won: gp.us, played: gp.them };
+    }
+    if (params.has('ps')) {
+      var ps = parts(params.get('ps'), 'ps', 6, 6).map(function (x) { return int(x, 'ps', 9999); });
+      if (ps.indexOf(null) >= 0) throw new ParseError('Missing value in "ps"');
+      match.pointStats = [0, 2, 4].map(function (i) { return { us: ps[i], them: ps[i + 1] }; });
     }
     if (params.has('t')) {
       var t = parts(params.get('t'), 't', 4, 4).map(function (x) { return int(x, 't', 86400); });
@@ -136,13 +199,7 @@
     if (params.has('kc')) match.kcal = int(params.get('kc'), 'kc', 99999);
     if (params.has('m')) match.metres = int(params.get('m'), 'm', 999999);
 
-    // Sets won are counted from the set scores; the match tie-break counts as a set.
-    var won = { us: 0, them: 0 };
-    match.sets.forEach(function (s) {
-      if (s.us > s.them) won.us++;
-      else if (s.them > s.us) won.them++;
-    });
-    match.setsWon = won;
+    match.setsWon = countSets(match.sets);
     return match;
   }
 
@@ -184,6 +241,11 @@
     return d.day + ' ' + T(MONTHS[d.month - 1]) + ' ' + d.year;
   }
 
+  // Beach volleyball or table tennis: set scores are points.
+  function isRally(m) {
+    return !!RALLY[m.sport];
+  }
+
   function sportLine(m) {
     var s = T(SPORTS[m.sport]).toUpperCase();
     return m.players ? s + ' · ' + T(PLAYERS[m.players]).toUpperCase() : s;
@@ -191,14 +253,27 @@
 
   function formatLine(m) {
     var bits = [];
-    if (m.length) bits.push(T(LENGTHS[m.length]));
+    if (m.length) bits.push(T(m.sport === 'TT' && m.length === '1' ? 'Single game' : LENGTHS[m.length]));
     if (m.deuce) bits.push(T(DEUCE[m.deuce]));
     return bits.join(' · ');
   }
 
-  // Column labels: S1, S2, ... and TB for a match tie-break that replaced a set.
-  function setLabel(set, index) {
+  // Column labels: S1, S2, ... and TB for a match tie-break that replaced a set; table
+  // tennis games are G1, G2, ... (J1 in Spanish, as on the watch).
+  function setLabel(set, index, m) {
+    if (m && m.sport === 'TT') return own('G (table tennis)', 'G') + (index + 1);
     return set.tieBreak ? 'TB' : 'S' + (index + 1);
+  }
+
+  // Header of the match column: games won in table tennis, sets otherwise.
+  function matchLabel(m) {
+    return m.sport === 'TT' ? own('GAMES (table tennis)', 'GAMES') : 'MATCH';
+  }
+
+  // A translation kept apart from a word that reads the same in English.
+  function own(key, english) {
+    var v = T(key);
+    return v === key ? english : v;
   }
 
   function resultWord(m) {
@@ -227,6 +302,9 @@
     sportLine: sportLine,
     formatLine: formatLine,
     setLabel: setLabel,
+    matchLabel: matchLabel,
+    isRally: isRally,
+    own: own,
     resultWord: resultWord,
     setsLine: setsLine,
     decidingPointLabel: decidingPointLabel

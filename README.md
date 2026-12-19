@@ -1,6 +1,6 @@
 # Padennis site
 
-Public pages for **Padennis**, a free Garmin Connect IQ watch app that counts padel and tennis points, shows who serves and from which side, records the match as a Garmin activity and makes a match card to share.
+Public pages for **Padennis**, a free Garmin Connect IQ watch app that counts padel and tennis points (and, from 0.3.0, beach volleyball and table tennis), shows who serves and from which side, records the match as a Garmin activity and makes a match card to share.
 
 Live at https://thekeiben.github.io/padennis-site/ (GitHub Pages).
 
@@ -30,4 +30,4 @@ Padennis is an independent app by TheKeiben and is not affiliated with or endors
 
 ## Version tags
 
-Every page loads its style sheet, scripts and logo with the app version as a query tag (`style.css?v=0.2.1`), so phones fetch fresh files after an update instead of a cached copy. Change the tag in `index.html`, `export/index.html` and `privacy/index.html` with each release.
+Every page loads its style sheet, scripts and logo with the app version as a query tag (`style.css?v=0.3.0`), so phones fetch fresh files after an update instead of a cached copy. Change the tag in `index.html`, `export/index.html`, `privacy/index.html`, `terms/index.html` and `accessibility/index.html` with each release.
