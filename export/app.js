@@ -25,7 +25,7 @@
   // Example match used by the "see an example card" link (#demo).
   var DEMO = 'v=1&sp=P&pl=D&fm=3&dc=T&dd=G&dt=20261207&r=W' +
     '&s=6.4.2040.140,3.6.1860.145,10.7.660.151.T&pt=61.68&gm=10.9&gp=4.19' +
-    '&t=5040.480.3480.1080&ar=45&hr=142.171.18&kc=610&m=2800';
+    '&ps=7.6.2.3.8.7&t=5040.480.3480.1080&ar=45&hr=142.171.18&kc=610&m=2800';
 
   // The page starts in the phone's language; the language button changes it for
   // this visit only (the page stores nothing).
@@ -66,7 +66,7 @@
     C.render(el.canvas, state.match, state.template, state.style);
     var t = C.TEMPLATES.filter(function (x) { return x.id === state.template; })[0];
     el.canvas.setAttribute('aria-label', T('Match card, $1 template, $2 style')
-      .replace('$1', T(t.name)).replace('$2', T(C.STYLES[state.style].name)));
+      .replace('$1', T(t.name)).replace('$2', T(C.stylesFor(state.match).filter(function (x) { return x.id === state.style; })[0].name)));
   }
 
   function buildControls() {
@@ -83,15 +83,14 @@
     var picked = el.templates.querySelector('[aria-checked="true"]');
     if (picked && picked.scrollIntoView) picked.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
-    var styles = Object.keys(C.STYLES).map(function (id) { return { id: id, style: C.STYLES[id] }; });
-    radio(el.styles, styles, state.style, function (id) {
+    radio(el.styles, C.stylesFor(state.match), state.style, function (id) {
       state.style = id;
       buildControls();
       draw();
     }, function (b, s) {
-      b.style.background = s.style.swatch;
-      b.setAttribute('aria-label', T('$1 style').replace('$1', T(s.style.name)));
-      b.title = T(s.style.name);
+      b.style.background = s.swatch;
+      b.setAttribute('aria-label', T('$1 style').replace('$1', T(s.name)));
+      b.title = T(s.name);
     });
 
     if (refocus && (refocus.group === el.templates || refocus.group === el.styles)) {
@@ -168,9 +167,10 @@
       }
       throw e;
     }
-    // Fall back to Result if the current template is not available for this match.
-    if (!C.templatesFor(state.match).some(function (t) { return t.id === state.template; })) {
-      state.template = 'result';
+    // Fall back to the first template (Result) if the current one is not available here.
+    var available = C.templatesFor(state.match);
+    if (!available.some(function (t) { return t.id === state.template; })) {
+      state.template = available[0].id;
     }
     el.errorView.hidden = true;
     el.cardView.hidden = false;
