@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Padennis: a free Garmin watch app that counts padel and tennis points, and beach volleyball and table tennis too, shows who serves and from which side, records the match and makes a match card to share.">
 <title>Padennis: padel and tennis score for Garmin watches</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=0.3.0">
+<link rel="stylesheet" href="style.css?v=0.3.2">
 </head>
 <body>
 <header class="hero">
@@ -16,11 +16,17 @@
   <h1>Padennis</h1>
   <p class="tagline">Padel and tennis score on your Garmin watch, and beach volleyball and table tennis too. Press who won the point; the watch does the rest.</p>
   <p class="pills"><span>Free</span><span>No ads</span><span>No account</span></p>
+  <video class="clip" controls playsinline preload="metadata" width="720" height="1280"
+    poster="video/intro.jpg?v=0.3.2" aria-label="Padennis in 35 seconds: padel and tennis score on your Garmin watch">
+    <source src="video/intro.mp4?v=0.3.2" type="video/mp4">
+    <track kind="captions" src="video/intro.en.vtt?v=0.3.2" srclang="en" label="English">
+  </video>
 </header>
 
 <main>
   <nav class="toc" aria-label="On this page">
     <a href="#install">Install</a>
+    <a href="#how-to">How to use</a>
     <a href="#settings">Settings</a>
     <a href="#play">Play a match</a>
     <a href="#controls">Buttons</a>
@@ -53,6 +59,16 @@
       <li>On the watch, open Padennis from your list of apps.</li>
     </ol>
     <p class="note">Version 0.3.2 runs on 100 round Garmin watches, AMOLED and MIP, including fenix 5 Plus to 9, epix 2, Enduro 3 and 4, MARQ, D2 Mach and D2 Air, Forerunner 70 to 970, Venu 2, 3 and 4, vivoactive 3 Music to 6, Instinct 3 AMOLED, Approach S50, S70 and S72 and Descent Mk2, Mk3 and G2. The watch app and the match card are in English, Spanish, French, Italian and Portuguese; the match card page starts in your phone's language and has a language button. On watches with only Start and Back, swipe up and down for Up and Down.</p>
+  </section>
+
+  <section aria-labelledby="how-to">
+    <h2 id="how-to">How to use</h2>
+    <p>A padel match from settings to the match card on your phone, in under a minute and a half: settings, warm-up, who serves, scoring, undo, touch, rest, the menu, the summary and the export.</p>
+    <video class="clip" controls playsinline preload="metadata" width="720" height="1280"
+      poster="video/how-to.jpg?v=0.3.2" aria-label="How to use Padennis, a padel match from settings to the match card">
+      <source src="video/how-to.mp4?v=0.3.2" type="video/mp4">
+      <track kind="captions" src="video/how-to.en.vtt?v=0.3.2" srclang="en" label="English">
+    </video>
   </section>
 
   <section aria-labelledby="home">
